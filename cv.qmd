@@ -1,0 +1,132 @@
+---
+lang: es
+format:
+  typst:
+    papersize: a4
+    page-numbering: false
+    shift-heading-level-by: 0
+    margin:
+      x: 1.4cm
+      y: 1.1cm
+---
+
+```{=typst}
+// ---------------- DISEÑO (igual al CV en Word de Bryan) ----------------
+#let azul = rgb("#2B4C7E")
+#let gris = rgb("#555555")
+#let negro = rgb("#1A1A1A")
+
+#set text(font: ("Times New Roman", "Liberation Serif", "Libertinus Serif"), size: 10.5pt, fill: negro, lang: "es")
+#set par(justify: false, leading: 0.5em, spacing: 0.55em)
+#show link: set text(fill: negro)
+#show emph: it => [#h(0.4em)#text(fill: gris, it)]   // *fechas* en gris cursiva
+#show list: set block(above: 0.35em, below: 0.75em)
+#set list(indent: 1.2em, body-indent: 0.6em, spacing: 0.4em, marker: text(size: 8pt, baseline: -0.5pt)[●])
+
+#show heading.where(level: 2): it => block(above: 0.95em, below: 0.5em, width: 100%)[
+  #set text(size: 11.5pt, weight: "bold", fill: azul)
+  #upper(it.body)
+  #v(-0.6em)
+  #line(length: 100%, stroke: 0.8pt + azul)
+]
+
+// Encabezado: nombre y contacto al centro, foto al costado derecho
+#let encabezado(nombre, contacto, foto: "foto.jpg") = grid(
+  columns: (2.3cm, 1fr, 2.3cm), column-gutter: 0.3cm, align: horizon,
+  [],
+  align(center)[
+    #text(size: 20pt, weight: "bold")[#upper(nombre)] \
+    #v(0.1em)
+    #text(size: 10pt, fill: gris)[#contacto.join("  |  ")]
+  ],
+  box(clip: true, radius: 2pt, image(foto, width: 2.3cm, height: 2.8cm, fit: "cover")),
+)
+
+// Anexos: cada página del PDF entra tal cual, a página completa, sin títulos ni recuadros.
+#let anexo(archivo, paginas: 1) = {
+  for p in range(1, paginas + 1) {
+    if lower(archivo).ends-with(".pdf") {
+      page(margin: 0pt, header: none, footer: none,
+        image(archivo, page: p, width: 100%, height: 100%, fit: "contain"))
+    } else {
+      page(margin: 1.5cm, header: none, footer: none,
+        align(center + horizon, image(archivo, width: 100%, height: 100%, fit: "contain")))
+    }
+  }
+}
+
+// ---------------- ENCABEZADO: nombre, contacto y foto ----------------
+#encabezado(
+  "Bryan Joseph Chávez Velaisosa",
+  (
+    "Chachapoyas, Perú",
+    link("mailto:7366989122@untrm.edu.pe", "7366989122@untrm.edu.pe"),
+    link("https://linkedin.com/in/bryan-chavez-data", "linkedin.com/in/bryan-chavez-data"),
+    link("https://github.com/bryanchavez03", "github.com/bryanchavez03"),
+    link("https://orcid.org/0009-0008-9446-3351", "ORCID 0009-0008-9446-3351"),
+  ),
+  foto: "foto.png",
+)
+```
+
+## Perfil profesional
+
+Estudiante de 8.º semestre de Ingeniería Agronóma con formación en **diseño experimental (DCA, DBCA, factoriales)**, **organización de datos (tidy data)** y **análisis estadístico reproducible en R, Python y SQL**. Experiencia en investigación con datos de campo (INDES-CES), análisis de datos operativos en Brasil y desarrollo de paquetes de R para experimentos agrícolas. 
+Disponible para viajar a campo dentro de la región Amazonas.
+
+## Formación académica
+
+**Ingeniería Agronómica** | UNTRM — Chachapoyas, Perú *8.º semestre (en curso)*
+
+- Cursos clave: Diseños Experimentales, Programación y Análisis de Datos, Agrometeorología, Estadística.
+
+**Intercambio académico, Ingeniería de Producción** | UNAERP — Ribeirão Preto, Brasil *6 meses*
+
+## Experiencia en investigación y análisis de datos
+
+**Investigador Académico** | INDES-CES, UNTRM *Ago. 2025 – Presente*
+
+- Ejecuté análisis estadístico en R (ANOVA, pruebas de supuestos) sobre datos de campo, como soporte cuantitativo para artículos científicos en desarrollo.
+
+
+**Asistente de Logística y Análisis de Datos** | KOSTAL — Cravinhos, Brasil *Ene. – Mar. 2026*
+
+- Analicé datos operativos (Excel/CSV) procesando +5 000 registros semanales y generé reportes de rotación y alertas de inventario.
+
+
+**Apoyo Técnico en Campo** | INIA *2025*
+
+- Colaboré en actividades de laboratorio y campo aplicando conocimientos agronómicos.
+
+
+## Proyectos
+
+**InkAgro — Paquete de R para análisis agrícola** | Proyecto independiente *En proceso, con miras a CRAN*
+
+- Automatiza limpieza, detección del diseño experimental y análisis estadístico en una sola función (`inkagro_auto()`); soporta 6 diseños con CI/CD en GitHub.
+
+**Saywa — Paquete de R y app Shiny** | [bryxnchavex.shinyapps.io/saywa](https://bryxnchavex.shinyapps.io/saywa/) *2026*
+
+- Lleva el croquis de un ensayo diseñado en tarpuy al terreno con parcelas georreferenciadas.
+
+## Habilidades técnicas
+
+R (ANOVA, tidyverse, agricolae, Shiny) · Python (Pandas, Matplotlib) · SQl · Excel avanzado · Google Sheets · Estadística aplicada · Git & GitHub · Libros de campo (tarpuy, huito)
+
+**Idiomas:** Español (nativo) · Portugués (avanzado) · Inglés (básico)
+
+## Cursos y actividades
+
+- **Cursos:** Análisis de Datos con Python · R Estadístico (UNTRM) · Java · HTML & CSS · Design Thinking & Kanban (UNAERP, 2026).
+- **Hackatones:** Hacka-USP 2026, Supply Chain Management, Agro Hacka (Agro Innovation Week) y Agrohacka Sebrae (Agrishow).
+
+```{=typst}
+// ---------------- ANEXOS (al final del PDF, una página por documento) ----------------
+// Para la versión de GitHub SIN tu DNI, pon // delante de las líneas.
+#anexo("anexos/dni.pdf")
+#anexo("anexos/carta-de-aceptacion-1.pdf")
+// Certificados del 1 al 14, cada uno en su propia página:
+#for i in range(1, 15) {
+  anexo("anexos/certificado-" + str(i) + ".pdf")
+}
+```

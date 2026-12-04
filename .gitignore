@@ -1,0 +1,11 @@
+# No subir documentos personales a GitHub
+anexos/
+.quarto/
+*_files/
+.Rproj.user/
+.Rhistory
+.Rproj.user
+.RData
+.httr-oauth
+.DS_Store
+.quarto
